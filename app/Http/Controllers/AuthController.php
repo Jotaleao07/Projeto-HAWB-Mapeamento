@@ -59,6 +59,23 @@ class AuthController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
+        // Anti-duplicação (feito antes da validação para mostrar a mensagem em português):
+        // não permite outra conta com o MESMO nome e o MESMO e-mail.
+        // A comparação ignora maiúsculas/minúsculas e espaços extras.
+        $nomeNorm = mb_strtolower(trim(preg_replace('/\s+/', ' ', (string) $request->input('name', ''))), 'UTF-8');
+        $emailNorm = mb_strtolower(trim((string) $request->input('email', '')), 'UTF-8');
+        if ($nomeNorm !== '' && $emailNorm !== '') {
+            $duplicada = User::query()
+                ->whereRaw('LOWER(TRIM(name)) = ?', [$nomeNorm])
+                ->whereRaw('LOWER(TRIM(email)) = ?', [$emailNorm])
+                ->exists();
+            if ($duplicada) {
+                throw ValidationException::withMessages([
+                    'email' => 'Já existe uma conta cadastrada com este nome e e-mail. Use outro nome ou outro e-mail.',
+                ]);
+            }
+        }
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
@@ -66,6 +83,8 @@ class AuthController extends Controller
             'role' => ['required', 'in:patient,doctor'],
             'specialty' => ['required_if:role,doctor', 'nullable', 'string', 'max:100'],
             'crm' => ['required_if:role,doctor', 'nullable', 'string', 'max:30'],
+        ], [
+            'email.unique' => 'Este e-mail já está cadastrado. Use outro e-mail ou entre na sua conta.',
         ]);
 
         // Validação de e-mail: domínio precisa ter registro MX ou A/AAAA na internet.
