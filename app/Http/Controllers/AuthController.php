@@ -61,11 +61,11 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email', 'mx_domain'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'role' => ['required', 'in:patient,doctor'],
             'specialty' => ['required_if:role,doctor', 'nullable', 'string', 'max:100'],
-            'crm' => ['required_if:role,doctor', 'nullable', 'string', 'max:30', 'exists_crm'],
+            'crm' => ['required_if:role,doctor', 'nullable', 'string', 'max:30'],
         ]);
 
         // Validação de e-mail: domínio precisa ter registro MX ou A/AAAA na internet.
@@ -82,11 +82,21 @@ class AuthController extends Controller
 
         // Validação de CRM: médico só pode ser criado se o CRM existir no dataset estático (número + UF).
         if ($isDoctor && $data['crm']) {
-            $crmDataset = json_decode(file_get_contents(resource_path('data/crm_registros.json')), true);
-            $crmNormalizado = strtoupper(trim($data['crm']));
+            $crmPath = database_path('data/crm_registros.json');
+            $crmDataset = json_decode((string) file_get_contents($crmPath), true);
+            $registros = $crmDataset['registros'] ?? (is_array($crmDataset) ? $crmDataset : []);
+
+            // Normaliza a entrada: "CRM-BA 12345", "crm/ba 12345" ou "BA 12345" -> "CRM BA 12345".
+            $crmNorm = strtoupper(trim(preg_replace('/\s+/', ' ', str_replace(['/', '.', '-'], ' ', $data['crm']))));
+            if (! str_starts_with($crmNorm, 'CRM ')) {
+                $crmNorm = 'CRM ' . $crmNorm;
+            }
+
             $valido = false;
-            foreach ($crmDataset as $registro) {
-                if (strtoupper(trim($registro['numero_uf'])) === $crmNormalizado) {
+            foreach ($registros as $registro) {
+                $valor = strtoupper(trim(preg_replace('/\s+/', ' ', (string) ($registro['numero_uf'] ?? ''))));
+                $valor = str_replace('-', ' ', $valor);
+                if ($valor === $crmNorm) {
                     $valido = true;
                     break;
                 }
