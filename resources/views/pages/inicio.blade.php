@@ -36,7 +36,7 @@
             </h2>
             <p>O HAWB nasceu para levar informação de saúde até quem precisa, com rapidez e clareza. Em poucos cliques você encontra UPAs e UBS próximas, entende o que cada sintoma pode significar, encontra especialistas e conversa com médicos de forma segura.</p>
             <p>Tudo em um só lugar: análise de sintomas, localização de unidades, informações sobre especialidades e orientações confiáveis. Seus dados são protegidos, o acesso é controlado e as informações médicas publicadas têm caráter informativo, nunca substituindo a orientação de um profissional.</p>
-            <p class="sub-text">Desenvolvido para servir a comunidade da Bahia, especialmente em Salvador, Camaçari, Lauro de Freitas e Dias d'Ávila.</p>
+            <p class="sub-text">Desenvolvido para servir a comunidade da Bahia, alcançando qualquer cidade e para quaisquer dúvidas ou ajudas.</p>
         </div>
     </section>
 
