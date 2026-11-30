@@ -336,12 +336,16 @@
 
 .nivel-grave .busca-topo { background: #fff0f0; border-bottom: 1px solid #fed7d7; }
 .nivel-grave .busca-nivel { background: #e53e3e; }
+.nivel-grave .busca-destaque { background: #fff0f0; color: #c53030; }
 .nivel-medio .busca-topo { background: #feebc8; border-bottom: 1px solid #fbd38d; }
 .nivel-medio .busca-nivel { background: #dd6b20; }
+.nivel-medio .busca-destaque { background: #feebc8; color: #dd6b20; }
 .nivel-basico .busca-topo { background: #e6f9ed; border-bottom: 1px solid #c6f6d5; }
 .nivel-basico .busca-nivel { background: #00a847; }
+.nivel-basico .busca-destaque { background: #e6f9ed; color: #005c23; }
 .nivel-desconhecido .busca-topo { background: #edf2f7; border-bottom: 1px solid #e2e8f0; }
 .nivel-desconhecido .busca-nivel { background: #718096; }
+.nivel-desconhecido .busca-destaque { background: #edf2f7; color: #4a5568; }
 
 /* RESPONSIVIDADE */
 @media (max-width: 768px) {
