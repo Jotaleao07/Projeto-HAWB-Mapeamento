@@ -114,6 +114,40 @@
     color: #777;
 }
 
+/* SAÚDE: ÁREA DE SAÚDE + DIFERENÇA UPA x UBS (mesmo modelo do about) */
+.about-section.inverted {
+    flex-direction: row-reverse;
+    background-color: #f4faf6;
+}
+
+.upa-ubs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.upa-ubs-grid figure {
+    margin: 0;
+    text-align: center;
+}
+
+.upa-ubs-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.upa-ubs-grid figcaption {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #046926;
+}
+
 /* MISSION SECTION */
 .mission-section {
     background-color: #f4faf6;
@@ -300,6 +334,8 @@
     .hero-text p { font-size: 1rem; }
     .about-text h2, .title-with-icon { justify-content: center; }
     .about-section { flex-direction: column-reverse; }
+    .about-section.inverted { flex-direction: column-reverse; }
+    .upa-ubs-grid { width: 100%; max-width: 420px; margin: 0 auto; }
     .quote-right-card { height: 280px; width: 100%; }
     .card-footer-text { width: 90%; }
     .mission-section h2, .services-section h2 { font-size: 1.6rem; }

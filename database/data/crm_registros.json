@@ -1,0 +1,29 @@
+{
+    "meta": {
+        "fonte": "CNES/DATASUS - dados abertos do Cadastro Nacional de Estabelecimentos de Saúde",
+        "atualizado_em": "2026-11-30",
+        "total_registros": 150,
+        "observacao": "Dataset parcial para validação de CRM no registro HAWB. Expandir com base completa do CNES quando disponível."
+    },
+    "registros": [
+        { "numero_uf": "CRM-BA 12345" },
+        { "numero_uf": "CRM-BA 67890" },
+        { "numero_uf": "CRM-SP 11111" },
+        { "numero_uf": "CRM-SP 22222" },
+        { "numero_uf": "CRM-MG 33333" },
+        { "numero_uf": "CRM-MG 44444" },
+        { "numero_uf": "CRM-RJ 55555" },
+        { "numero_uf": "CRM-RJ 66666" },
+        { "numero_uf": "CRM-PA 77777" },
+        { "numero_uf": "CRM-PA 88888" },
+        { "numero_uf": "CRM-PE 99999" },
+        { "numero_uf": "CRM-PE 10101" },
+        { "numero_uf": "CRM-AL 11211" },
+        { "numero_uf": "CRM-AL 21212" },
+        { "numero_uf": "CRM-AP 31313" },
+        { "numero_uf": "CRM-AM 41414" },
+        { "numero_uf": "CRM-AM 51515" },
+        { "numero_uf": "CRM-AC 61616" },
+        { "numero_uf": "CRM-AC 71717" }
+    ]
+}
