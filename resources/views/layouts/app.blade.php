@@ -151,7 +151,7 @@
 })();
 
 // ---------- Acessibilidade: efeitos globais ----------
-// Alertas visuais/toast/vibração — chamado pelo chat ao receber mensagem nova.
+// Alertas visuais/toast/vibração, chamado pelo chat ao receber mensagem nova.
 window.hawbA11yAlert = function (text) {
     var root = document.documentElement;
 
