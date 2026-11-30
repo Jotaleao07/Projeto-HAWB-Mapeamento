@@ -93,6 +93,21 @@ document.addEventListener("DOMContentLoaded", () => {
         { termos: ["dor no braço", "dor na perna", "dor no joelho", "dor no pé", "dor na mão", "dor no ombro", "dor no cotovelo", "dor no tornozelo", "membro", "braço", "perna"],
           titulo: "Dor em braço ou perna", descricao: "Dor em membros pode vir de esforço, torção, inflamação ou problemas circulatórios. Se houver inchaço, vermelhidão ou calor, procure uma UPA para avaliação.",
           nivel: "medio", destino: "upa", videoId: "jT7xd1TuS-c", videoTitulo: "Estou com dor: como saber se é grave?" },
+        { termos: ["olho", "olhos", "vista", "arde no olho", "olho ardendo", "olho vermelho", "conjuntivite", "não enxergo", "visão", "olho seco", "areia nos olhos"],
+          titulo: "Desconforto ocular", descricao: "Ardência, vermelhidão ou coceira nos olhos podem indicar conjuntivite, olho seco ou irritação. Se houver dor forte ou perda de visão, procure atendimento imediato.",
+          nivel: "medio", destino: "upa", videoId: "mg8jGMlXhac", videoTitulo: "Olho vermelho: o que pode ser e quando procurar ajuda urgente" },
+        { termos: ["ouvido", "orelha", "zumbido", "ouvido entupido", "dor de ouvido", "chiado no ouvido"],
+          titulo: "Desconforto no ouvido", descricao: "Dor, zumbido ou sensação de ouvido entupido podem vir de infecção, cera ou problemas auditivos. Uma avaliação médica define o tratamento.",
+          nivel: "medio", destino: "upa", videoId: "DTxtjxgytFc", videoTitulo: "Como aliviar e tratar a dor de ouvido" },
+        { termos: ["garganta", "amígdala", "amigdala", "dor de garganta", "disfagia", "engolir"],
+          titulo: "Dor de garganta", descricao: "Dor de garganta ou dificuldade para engolir podem indicar infecção. Se houver febre alta ou dificuldade respiratória, procure atendimento urgente.",
+          nivel: "medio", destino: "upa", videoId: "t-VP-lyIzFc", videoTitulo: "Dor de garganta, sinusite e zumbido: quando avaliar" },
+        { termos: ["dente", "gengiva", "cárie", "carie", "molar", "dentista"],
+          titulo: "Dor de dente ou gengiva", descricao: "Dor de dente ou gengiva inflamada precisa de avaliação odontológica. Se houver inchaço no rosto ou febre, procure uma UPA.",
+          nivel: "medio", destino: "upa", videoId: "jT7xd1TuS-c", videoTitulo: "Estou com dor: como saber se é grave?" },
+        { termos: ["pele", "mancha", "coceira", "alergia", "erupção", "erupcao", "vermelhidão", "vermelhao", "ferida"],
+          titulo: "Problema de pele", descricao: "Manchas, coceira ou feridas na pele podem ser alergia ou infecção. Agende uma consulta para identificar a causa e receber o tratamento adequado.",
+          nivel: "basico", destino: "ubs", videoId: "jT7xd1TuS-c", videoTitulo: "Estou com dor: como saber se é grave?" },
         { termos: ["dor no pênis", "dor no penis", "dor no membro", "ardor ao urinar", "urina com sangue", "infecção urinária"],
           titulo: "Dor urinária ou no pênis", descricao: "Ardor ao urinar, dor no pênis ou urina com sangue podem indicar infecção urinária ou outra condição que precisa de exames e tratamento.",
           nivel: "medio", destino: "upa", videoId: "MSmRdeD8XRg", videoTitulo: "Tipos de dor no testículo e no pênis: o que podem significar" },
@@ -133,6 +148,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         // Padrão amplo: "dor" seguido de região do corpo -> regra específica
         const regioes = [
+            { chaves: ["olho", "olhos", "vista", "visão", "visao"], titulo: "Desconforto ocular" },
+            { chaves: ["ouvido", "orelha", "zumbido"], titulo: "Desconforto no ouvido" },
+            { chaves: ["garganta", "amígdala", "amigdala"], titulo: "Dor de garganta" },
+            { chaves: ["dente", "gengiva", "cárie", "carie"], titulo: "Dor de dente ou gengiva" },
+            { chaves: ["pele", "mancha", "coceira", "alergia"], titulo: "Problema de pele" },
             { chaves: ["peito"], titulo: "Possível problema cardíaco" },
             { chaves: ["saco", "testículo", "testiculo", "escroto", "bola"], titulo: "Dor testicular ou no saco" },
             { chaves: ["pênis", "penis", "membro", "urina", "urinar"], titulo: "Dor urinária ou no pênis" },
@@ -141,19 +161,30 @@ document.addEventListener("DOMContentLoaded", () => {
             { chaves: ["cabeça", "cabeca", "tontura"], titulo: "Dor de cabeça" },
             { chaves: ["braço", "braco", "perna", "joelho", "pé", "pe", "mão", "mao", "ombro", "cotovelo", "tornozelo", "dedo"], titulo: "Dor em braço ou perna" }
         ];
-        const match = norm.match(/dor\s+(?:no|na|nos|nas|em)\s+([a-zà-ÿ]+)/);
-        if (match) {
-            const parte = match[1];
+        // Detecta a região mesmo sem a palavra "dor" (ex.: "meu olho arde").
+        function regraPorRegiao(textoNorm) {
             for (const regiao of regioes) {
-                if (regiao.chaves.some(chave => parte.includes(chave))) {
+                if (regiao.chaves.some(chave => contemTermo(textoNorm, chave))) {
                     const regra = regras.find(r => r.titulo === regiao.titulo);
                     if (regra) return regra;
                 }
             }
+            return null;
         }
-        if (norm.includes("dor")) {
+        const match = norm.match(/dor\s+(?:no|na|nos|nas|em)\s+([a-zà-ÿ]+)/);
+        if (match) {
+            const porRegiao = regraPorRegiao(match[1]);
+            if (porRegiao) return porRegiao;
+        }
+        // Sensações comuns: se citar uma região do corpo, usa a regra da região.
+        const sensacoes = ["arde", "ardendo", "queima", "coça", "cocando", "incha", "inchado", "lateja", "latejando", "formiga", "dorme", "aperto", "pontada", "moi", "doendo", "dói"];
+        if (sensacoes.some(s => contemTermo(norm, s))) {
+            const porRegiao = regraPorRegiao(norm);
+            if (porRegiao) return porRegiao;
+        }
+        if (norm.includes("dor") || norm.includes("sinto") || norm.includes("estou")) {
             return regras.find(r => r.titulo === "Desconforto leve")
-                || { titulo: "Dor relatada", descricao: "Você relatou dor, mas não foi possível identificar a região com precisão.", nivel: "basico", destino: "ubs", videoId: "jT7xd1TuS-c", videoTitulo: "Estou com dor: como saber se é grave?" };
+                || { titulo: "Dor relatada", descricao: "Você relatou um desconforto, mas não foi possível identificar a região com precisão.", nivel: "basico", destino: "ubs", videoId: "jT7xd1TuS-c", videoTitulo: "Estou com dor: como saber se é grave?" };
         }
         return null;
     }
