@@ -34,8 +34,9 @@
                 </svg>
                 Sobre o HAWB
             </h2>
-            <p>Somos uma plataforma comprometida em facilitar o acesso à saúde pública, conectando pacientes aos serviços médicos adequados de forma rápida e eficiente.</p>
-            <p class="sub-text">Desenvolvido com dedicação para servir a comunidade da Bahia, especialmente nas cidades de Salvador, Camaçari, Lauro de Freitas e Dias d'Ávila.</p>
+            <p>O HAWB nasceu para levar informação de saúde até quem precisa, com rapidez e clareza. Em poucos cliques você encontra UPAs e UBS próximas, entende o que cada sintoma pode significar, encontra especialistas e conversa com médicos de forma segura.</p>
+            <p>Tudo em um só lugar: análise de sintomas, localização de unidades, informações sobre especialidades e orientações confiáveis. Seus dados são protegidos, o acesso é controlado e as informações médicas publicadas têm caráter informativo, nunca substituindo a orientação de um profissional.</p>
+            <p class="sub-text">Desenvolvido para servir a comunidade da Bahia, especialmente em Salvador, Camaçari, Lauro de Freitas e Dias d'Ávila.</p>
         </div>
     </section>
 
@@ -51,8 +52,8 @@
                 </svg>
                 A área de saúde
             </h2>
-            <p>A área de saúde é o conjunto de serviços, profissionais e instituições dedicados a cuidar das pessoas — desde a prevenção de doenças até o tratamento, a reabilitação e o acompanhamento de condições crônicas. Hospitais, postos de saúde, laboratórios, farmácias e equipes de emergência fazem parte dela, com médicos, enfermeiros, dentistas, farmacêuticos e agentes comunitários trabalhando em conjunto.</p>
-            <p>No Brasil, a saúde pública é organizada pelo SUS (Sistema Único de Saúde), gratuito e acessível a todos. O sistema funciona em níveis: a atenção primária cuida do dia a dia e da prevenção, os especialistas e hospitais atendem casos mais complexos e a linha de urgência resolve os imprevistos — e é justamente isso que o HAWB ajuda você a encontrar.</p>
+            <p>A área de saúde é o conjunto de serviços, profissionais e instituições dedicados a cuidar das pessoas, desde a prevenção de doenças até o tratamento, a reabilitação e o acompanhamento de condições crônicas. Hospitais, postos de saúde, laboratórios, farmácias e equipes de emergência fazem parte dela, com médicos, enfermeiros, dentistas, farmacêuticos e agentes comunitários trabalhando em conjunto.</p>
+            <p>No Brasil, a saúde pública é organizada pelo SUS (Sistema Único de Saúde), gratuito e acessível a todos. O sistema funciona em níveis: a atenção primária cuida do dia a dia e da prevenção, os especialistas e hospitais atendem casos mais complexos e a linha de urgência resolve os imprevistos. É justamente isso que o HAWB ajuda você a encontrar.</p>
             <p class="sub-text">Entender como a área de saúde funciona é o primeiro passo para saber onde procurar atendimento em cada situação.</p>
         </div>
     </section>
@@ -60,12 +61,12 @@
     <section class="about-section upa-ubs-section">
         <div class="about-image-box upa-ubs-grid">
             <figure>
-                <img src="{{ asset('img/upa.jpg') }}" alt="Fachada de UPA — Unidade de Pronto Atendimento">
-                <figcaption>UPA — pronto atendimento 24 horas</figcaption>
+                <img src="{{ asset('img/upa.jpg') }}" alt="Fachada de UPA, Unidade de Pronto Atendimento">
+                <figcaption>UPA, pronto atendimento 24 horas</figcaption>
             </figure>
             <figure>
-                <img src="{{ asset('img/ubs.jpg') }}" alt="Fachada de UBS — Unidade Básica de Saúde">
-                <figcaption>UBS — atenção básica e prevenção</figcaption>
+                <img src="{{ asset('img/ubs.jpg') }}" alt="Fachada de UBS, Unidade Básica de Saúde">
+                <figcaption>UBS, atenção básica e prevenção</figcaption>
             </figure>
         </div>
         <div class="about-text">
@@ -76,9 +77,9 @@
                 </svg>
                 UPA e UBS: qual a diferença?
             </h2>
-            <p>As duas são unidades do SUS, o atendimento é gratuito e ambas cuidam da população — mas atendem momentos diferentes. Saiba quando ir para cada uma:</p>
-            <p><strong>UBS (Unidade Básica de Saúde)</strong> — é a porta de entrada do SUS. Atende em horário comercial os casos do dia a dia: consultas de rotina, vacinas, exames básicos, pré-natal, acompanhamento de doenças crônicas (como hipertensão e diabetes) e cuidados da saúde da família.</p>
-            <p><strong>UPA (Unidade de Pronto Atendimento)</strong> — funciona 24 horas e recebe as urgências que precisam de atenção rápida, mas sem risco imediato de vida: febre alta, cortes, fraturas e dores intensas. A equipe avalia, faz exames e dá o primeiro tratamento; se o caso for grave, encaminha para o hospital.</p>
+            <p>As duas são unidades do SUS, o atendimento é gratuito e ambas cuidam da população, mas atendem momentos diferentes. Saiba quando ir para cada uma:</p>
+            <p><strong>UBS (Unidade Básica de Saúde)</strong> é a porta de entrada do SUS. Atende em horário comercial os casos do dia a dia: consultas de rotina, vacinas, exames básicos, pré-natal, acompanhamento de doenças crônicas (como hipertensão e diabetes) e cuidados da saúde da família.</p>
+            <p><strong>UPA (Unidade de Pronto Atendimento)</strong> funciona 24 horas e recebe as urgências que precisam de atenção rápida, mas sem risco imediato de vida: febre alta, cortes, fraturas e dores intensas. A equipe avalia, faz exames e dá o primeiro tratamento; se o caso for grave, encaminha para o hospital.</p>
             <p class="sub-text">Resumo: a UBS cuida do que é sempre, a UPA cuida do que não pode esperar. Em caso de risco de vida, ligue 192 (Samu) ou vá ao hospital mais próximo.</p>
         </div>
     </section>

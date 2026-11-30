@@ -2,14 +2,24 @@
 
 @section('title', 'HAWB - Análise de Sintomas')
 @section('styles')
-    <link rel="stylesheet" href="{{ asset('css/sintomas.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/sintomas.css') }}?v={{ @filemtime(public_path('css/sintomas.css')) }}">
 @endsection
 
 @section('content')
     <main class="sintomas-main">
         <h1>Análise de Sintomas</h1>
-        <p class="subtitle">Selecione os sintomas que você está sentindo</p>
+        <p class="subtitle">Descreva com suas próprias palavras como você está se sentindo ou selecione os sintomas abaixo.</p>
 
+        {{-- NOVA FUNCIONALIDADE: busca por descrição livre --}}
+        <section class="busca-livre">
+            <label for="descricaoSintoma">Conte o que você está sentindo</label>
+            <textarea id="descricaoSintoma" rows="3" placeholder="Ex: estou com dor no peito e falta de ar, será que é grave?"></textarea>
+            <button type="button" class="btn-analisar" id="btnBuscarSintoma">Buscar orientação &rarr;</button>
+        </section>
+
+        <div id="resultadoBusca" class="resultado-busca" aria-live="polite"></div>
+
+        <h2 class="section-title">Ou selecione os sintomas abaixo</h2>
         <div class="sintomas-grid">
             @foreach([
                 ['dor-peito', 'emergência', 'Dor no peito intensa'],
@@ -81,5 +91,6 @@
 @endsection
 
 @section('scripts')
-    <script src="{{ asset('js/sintomas.js') }}"></script>
+    <script>window.HAWB_LOCAIS_URL = "{{ route('locais') }}";</script>
+    <script src="{{ asset('js/sintomas.js') }}?v={{ @filemtime(public_path('js/sintomas.js')) }}"></script>
 @endsection
